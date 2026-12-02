@@ -14,6 +14,8 @@ TOP_K = 5      # ile fragmentów bazy dajemy modelowi
 DUP_LIMIT = 0.9   # fragmenty bardziej podobne niż to uznajemy za powtórkę (ten sam blok o rekrutacji na różnych stronach)
 ROUNDS = 3     # ile razy przejść przez wszystkie modele przy 429/503
 PAUSE = 30     # przerwa między rundami, w sekundach
+TIMEOUT = 15   # ile sekund maks. czekamy na jeden model (przeciążony potrafi milczeć 2 minuty przed błędem 503)
+COOLDOWN = 600   # na ile sekund pomijamy model, który właśnie zwrócił błąd
 TECH_ERROR = "Przepraszam, mam chwilowe problemy techniczne. Spróbuj za chwilę."
 FALLBACK = "Niestety nie mam tej informacji. Skontaktuj się, proszę, z dziekanatem ALK."
 OFF_TOPIC = "Pomagam tylko w sprawach rekrutacji na studia I stopnia w Akademii Leona Koźmińskiego."
@@ -31,6 +33,7 @@ Zasady:
 index = json.load(open("data/index.json", encoding="utf-8"))
 chunks = index["chunks"]
 vectors = np.load("data/vectors.npy")
+bad_until = {}   # model -> czas, do którego go pomijamy (pamięć działa, dopóki działa serwer)
 
 
 def search(question):
@@ -55,11 +58,14 @@ def answer(question):
     prompt = f"FRAGMENTY:\n{context}\n\nPYTANIE: {question}"
 
     for rnd in range(1, ROUNDS + 1):
-        for model in CHAT_MODELS:
+        # Najpierw modele bez niedawnych błędów; jeśli wszystkie mają błędy, próbujemy wszystkie
+        models = [m for m in CHAT_MODELS if bad_until.get(m, 0) < time.time()] or CHAT_MODELS
+        for model in models:
             try:
                 resp = client.models.generate_content(
                     model=model, contents=prompt,
-                    config=types.GenerateContentConfig(system_instruction=SYSTEM, temperature=0.2))
+                    config=types.GenerateContentConfig(system_instruction=SYSTEM, temperature=0.2,
+                                                       http_options=types.HttpOptions(timeout=TIMEOUT * 1000)))
                 text = (resp.text or FALLBACK).strip()
                 # Jeśli bot odmówił albo nie wie, nie pokazujemy źródeł
                 if FALLBACK in text or OFF_TOPIC in text:
@@ -67,10 +73,15 @@ def answer(question):
                 else:
                     sources = list(dict.fromkeys(c["source"] for c in found[:3]))
                 return {"answer": text, "sources": sources}
-            except errors.APIError as err:
+            except Exception as err:   # błąd API (429/503...) albo przekroczony czas oczekiwania
+                bad_until[model] = time.time() + COOLDOWN
                 # Treść błędu jest potrzebna, żeby wiedzieć, który limit się skończył (minutowy czy dzienny)
-                msg = " ".join(str(err.message or "").split())[:150]
-                print(f"  [{model}] nie działa ({err.code}): {msg}")
+                if isinstance(err, errors.APIError):
+                    code, msg = err.code, str(err.message or "")
+                else:
+                    code, msg = type(err).__name__, str(err)
+                msg = " ".join(msg.split())[:150]
+                print(f"  [{model}] nie działa ({code}): {msg}")
         # Wszystkie modele odmówiły: czekamy i próbujemy kolejną rundę (limit minutowy zdąży się zresetować)
         if rnd < ROUNDS:
             print(f"  Wszystkie modele zajęte, czekam {PAUSE} s (próba {rnd + 1}/{ROUNDS})...")
