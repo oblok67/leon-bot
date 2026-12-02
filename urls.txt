@@ -1,0 +1,24 @@
+# Zebrane automatycznie przez crawl.py
+https://www.kozminski.edu.pl/pl/rekrutacja
+https://www.kozminski.edu.pl/pl/oferta-edukacyjna/studia-i-stopnia
+https://www.kozminski.edu.pl/pl/stypendia-i-mozliwosci-finansowania
+https://www.kozminski.edu.pl/pl/o-uczelni/kontakt
+https://www.kozminski.edu.pl/pl/oferta-edukacyjna/studia-jednolite-magisterskie-prawo/prawo
+https://www.kozminski.edu.pl/pl/oferta-edukacyjna/studia-i-stopnia/prawo-i-finanse
+https://www.kozminski.edu.pl/pl/oferta-edukacyjna/studia-i-stopnia/informatyka
+https://www.kozminski.edu.pl/pl/wspolpraca-strategiczna-i-fundusze-stypendialne
+https://www.kozminski.edu.pl/pl/oferta-edukacyjna/studia-jednolite-magisterskie-prawo
+https://www.kozminski.edu.pl/pl/kontakt
+https://www.kozminski.edu.pl/sites/leon/files/files/Regulamin stypendium Best Students 2026 PL PDF.pdf
+https://www.kozminski.edu.pl/pl/faq-rekrutacja
+https://www.kozminski.edu.pl/pl/o-uczelni/stypendia-i-mozliwosci-finansowania
+https://www.kozminski.edu.pl/pl/co-obejmuje-czesne
+https://www.kozminski.edu.pl/pl/oferta-edukacyjna/studia-i-stopnia/finanse-i-rachunkowosc
+https://www.kozminski.edu.pl/pl/oferta-edukacyjna/studia-i-stopnia/zarzadzanie
+https://www.kozminski.edu.pl/pl/oferta-edukacyjna/studia-i-stopnia/prawo-i-zarzadzanie-w-biznesie
+# Wyłączone: stara strona (2025/2026), myliła bota z angielskim programem
+# https://www.kozminski.edu.pl/pl/oferta-edukacyjna/studia-i-stopnia/financial-management
+https://www.kozminski.edu.pl/pl/oferta-edukacyjna/studia-i-stopnia/ekonomia
+https://www.kozminski.edu.pl/pl/oferta-edukacyjna/studia-i-stopnia/zarzadzanie-i-psychologia-biznesu
+https://www.kozminski.edu.pl/pl/oferta-edukacyjna/studia-i-stopnia/zarzadzanie-i-socjologia-w-biznesie-i-mediach
+https://www.kozminski.edu.pl/pl/oferta-edukacyjna/studia-i-stopnia/zarzadzanie-logistyka-i-lancuchami-dostaw

@@ -1,0 +1,7 @@
+# Biblioteki potrzebne do uruchomienia API w chmurze (Hugging Face Space).
+# Skrypty do zbierania danych (crawl/scrape/build_index) uruchamiamy lokalnie, one potrzebują też: requests, lxml, trafilatura, pypdf.
+google-genai==3.6.1
+python-dotenv==1.2.4
+numpy==2.5.5
+fastapi==0.165.0
+uvicorn==0.55.0
